@@ -1,0 +1,201 @@
+:root {
+  --cor-principal: #004d6d;
+  --cor-secundaria: #004d6d;
+  --cor-link-laranja: #ff6a00;
+  --cor-fundo-geral: #F5F5F5;
+  --cor-fundo-form: #FFFFFF;
+  --cor-texto-principal: #333333;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  width: 100%;
+  height: 100vh;
+  background-color: var(--cor-fundo-geral);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.header {
+  background-color: var(--cor-secundaria);
+  padding: 20px 40px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  height: 60px;
+  object-fit: contain;
+}
+
+/* Main */
+.main-content {
+  flex: 1;
+  position: relative;
+  background-image: url("../img/bg-hero.jpg");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.main-content::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.2);
+  z-index: 1;
+}
+
+/* Formulário */
+.login-form-box {
+  background-color: var(--cor-fundo-form);
+  padding: 40px;
+  border-radius: 8px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+  max-width: 400px;
+  width: 90%;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.login-form-box h2 {
+  font-size: 24px;
+  color: var(--cor-texto-principal);
+  margin-bottom: 30px;
+  font-weight: 600;
+}
+
+.input-group {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px 12px 12px 40px;
+  border: 1px solid #CCCCCC;
+  border-radius: 6px;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.input-group input:focus {
+  border-color: var(--cor-principal);
+}
+
+.input-group::before {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  transform: translateY(-50%);
+  font-size: 18px;
+  color: #AAAAAA;
+  pointer-events: none;
+}
+
+/* Ícones dos campos */
+.input-group.name::before {
+  content: '👤';
+}
+
+.input-group.email::before {
+  content: '✉️';
+}
+
+.input-group.password::before {
+  content: '🔒';
+}
+
+.input-group.confirm-password::before {
+  content: '✅';
+}
+
+
+/* Ícone do campo telefone */
+.input-group.telefone::before {
+  content: '📱'; /* ou pode usar '☎️' se preferir */
+}
+
+/* Botão */
+.btn-login {
+  background-color: var(--cor-principal);
+  color: white;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 20px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  margin-top: 10px;
+  width: 60%;
+  max-width: 200px;
+}
+
+.btn-login:hover {
+  background-color: #2a6f87;
+}
+
+/* Link Cadastro/Login */
+.register-link {
+  margin-top: 25px;
+  font-size: 15px;
+  color: var(--cor-texto-principal);
+}
+
+.register-link a {
+  color: var(--cor-link-laranja);
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+
+.register-link a:hover {
+  text-decoration: underline;
+}
+
+/* Footer */
+.footer {
+  background-color: var(--cor-principal);
+  padding: 20px 40px;
+  color: white;
+  font-size: 14px;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-contact {
+  display: flex;
+  align-items: center;
+}
+
+.footer-contact p {
+  margin-right: 20px;
+}
+
+.social-icons i {
+  font-size: 18px;
+  margin-left: 10px;
+  cursor: pointer;
+  color: white;
+}

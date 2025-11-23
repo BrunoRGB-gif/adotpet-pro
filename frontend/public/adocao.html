@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AdotPet - Adoção de Animais</title>
+  <link rel="stylesheet" href="css/adocao.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+</head>
+<body>
+  <!-- Cabeçalho -->
+  <header>
+    <div class="logo">
+      <img src="img/adotpet-logo.png" alt="Logo AdotPet" class="logo-img">
+    </div>
+    <div class="header-actions">
+      <button class="btn-adotar-destaque" onclick="window.location.href='cadastro-pet.html'">
+        Colocar pet para adoção
+      </button>
+      <button class="btn-adotar-destaque" onclick="window.location.href='meus-pets.html'">
+        Meus Pets
+      </button>
+    </div>
+  </header>
+
+  <!-- Filtros -->
+  <main>
+    <div class="filter-options">
+      <span class="filter-item active" onclick="filtrarPets('todos')">Todos</span>
+      <span class="filter-item" onclick="filtrarPets('cachorro')">Cachorros</span>
+      <span class="filter-item" onclick="filtrarPets('gato')">Gatos</span>
+      <span class="filter-item" onclick="filtrarPets('outros')">Outros</span>
+    </div>
+
+    <!-- Grid de Pets -->
+    <section class="pet-grid" id="pet-grid">
+      <!-- Os cards serão gerados dinamicamente -->
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer>
+    <p>© 2024 AdotPet. Todos os direitos reservados.</p>
+    <div class="social-icons">
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+
+  <script>
+    async function carregarPets(params = {}) {
+      try {
+        const query = new URLSearchParams(params).toString();
+        const url = query ? `http://localhost:3000/pets?${query}` : "http://localhost:3000/pets";
+
+        const res = await fetch(url, { credentials: "include" });
+        const result = await res.json();
+        const pets = result.data || [];
+        montarCards(pets);
+      } catch (err) {
+        console.error(err);
+        alert("Erro ao carregar pets.");
+      }
+    }
+
+    function montarCards(lista) {
+      const grid = document.getElementById("pet-grid");
+      grid.innerHTML = "";
+
+      lista.forEach(pet => {
+        const card = document.createElement("div");
+        card.classList.add("pet-card");
+
+        card.innerHTML = `
+          <img src="${pet.imagem ? "uploads/" + pet.imagem : "img/default-pet.png"}" alt="${pet.nome}" class="pet-img" />
+          <div class="pet-info">
+            <h3 class="pet-name">${pet.nome}</h3>
+            <p class="details"><span class="age">${pet.idade} anos</span></p>
+            <p class="origin">Espécie: <span class="origin-type">${pet.especie}</span></p>
+            <p class="breed">${pet.descricao || '-'}</p>
+            <p class="owner">Origem: <span class="origin-owner">${pet.dono?.nome || '-'}</span></p>
+          </div>
+          <a href="pet.html?id=${pet.id}" class="btn-adopt">Adotar</a>
+        `;
+
+        grid.appendChild(card);
+      });
+    }
+
+    function filtrarPets(tipo = "todos") {
+      const params = {};
+      if (tipo !== "todos") params.especie = tipo;
+      carregarPets(params);
+    }
+
+    // Carregar todos os pets ao abrir a página
+    carregarPets();
+  </script>
+</body>
+</html>
+
+
+
+
+

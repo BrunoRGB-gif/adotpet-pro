@@ -1,0 +1,47 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// modelos aqui
+
+model User {
+  id       Int      @id @default(autoincrement())
+  nome     String
+  email    String   @unique
+  senha    String
+  telefone String?   // <-- novo campo
+  pets     Pet[]
+  mensagensRecebidas Mensagem[] @relation("MensagensRecebidas")
+  mensagensEnviadas   Mensagem[] @relation("MensagensEnviadas")
+}
+
+
+
+model Pet {
+  id         Int     @id @default(autoincrement())
+  nome       String
+  especie    String
+  idade      Int
+  descricao  String
+  imagem     String?
+  donoId     Int
+  dono       User    @relation(fields: [donoId], references: [id])
+}
+
+model Mensagem {
+  id             Int      @id @default(autoincrement())
+  conteudo       String
+  data           DateTime @default(now())
+  
+  remetenteId    Int
+  destinatarioId Int
+
+  remetente      User @relation("MensagensEnviadas", fields: [remetenteId], references: [id])
+  destinatario   User @relation("MensagensRecebidas", fields: [destinatarioId], references: [id])
+}
+

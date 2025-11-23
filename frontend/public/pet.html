@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AdotPet - Detalhes do Pet</title>
+  <link rel="stylesheet" href="css/pet.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="img/adotpet-logo.png" alt="Logo AdotPet" class="logo-img" />
+    </div>
+    <button class="btn-adotar-destaque" onclick="window.location.href='adocao.html'">
+      Voltar para adoção
+    </button>
+  </header>
+
+  <main>
+    <section class="pet-details-container">
+      <div class="pet-media">
+        <div class="main-image-wrapper">
+          <img src="img/default-pet.png" alt="Foto do Pet" class="main-pet-image" />
+        </div>
+      </div>
+
+      <div class="pet-info-box">
+        <h1 class="pet-name-detail">Carregando...</h1>
+        <hr />
+
+        <div class="info-group">
+          <p class="info-label">Idade:</p>
+          <p class="info-value idade">-</p>
+        </div>
+
+        <div class="info-group">
+          <p class="info-label">Espécie:</p>
+          <p class="info-value especie">-</p>
+        </div>
+
+        <div class="info-group">
+          <p class="info-label">Origem da Adoção:</p>
+          <p class="info-value origin-owner">-</p>
+        </div>
+
+        <h2>Sobre o Pet:</h2>
+        <p class="pet-description">Carregando descrição...</p>
+
+        <button class="btn-chat">
+          <i class="fas fa-comment"></i> Iniciar conversa
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2024 AdotPet. Todos os direitos reservados.</p>
+    <div class="social-icons">
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+
+  <script>
+    async function carregarPet() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const petId = urlParams.get("id");
+
+      if (!petId) {
+        document.querySelector(".pet-details-container").innerHTML =
+          "<h2 style='text-align:center;'>Nenhum pet selecionado.</h2>";
+        return;
+      }
+
+      try {
+        const res = await fetch(`http://localhost:3000/pets/${petId}`, { credentials: "include" });
+        const result = await res.json();
+        const pet = result.data;
+
+        if (!pet || !pet.nome) {
+          document.querySelector(".pet-details-container").innerHTML =
+            "<h2 style='text-align:center;'>Pet não encontrado.</h2>";
+          return;
+        }
+
+        document.querySelector(".pet-name-detail").textContent = pet.nome;
+        document.querySelector(".idade").textContent = `${pet.idade} anos`;
+        document.querySelector(".especie").textContent = pet.especie || "-";
+        document.querySelector(".origin-owner").textContent = pet.dono?.nome || "-";
+        document.querySelector(".pet-description").textContent = pet.descricao || "-";
+
+        document.querySelector(".main-pet-image").src = pet.imagem
+          ? `uploads/${pet.imagem}`
+          : "img/default-pet.png";
+
+        document.querySelector(".btn-chat").onclick = () => {
+          if (pet.dono?.telefone) {
+            const numeroLimpo = pet.dono.telefone.replace(/\D/g, "");
+            window.open(`https://wa.me/${numeroLimpo}`, "_blank");
+          } else {
+            alert("Telefone não disponível para contato.");
+          }
+        };
+      } catch (err) {
+        console.error(err);
+        document.querySelector(".pet-details-container").innerHTML =
+          "<h2 style='text-align:center;'>Erro ao carregar pet.</h2>";
+      }
+    }
+
+    carregarPet();
+  </script>
+</body>
+</html>
+
+
+

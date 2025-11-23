@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadastro de Pet - AdotPet</title>
+  <link rel="stylesheet" href="css/cadastro-pet.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+</head>
+<body>
+  <!-- Cabeçalho -->
+  <header class="header">
+    <div class="logo">
+      <img src="img/adotpet-logo.png" alt="AdotPet Logo" />
+    </div>
+    <button class="btn-primary-header" onclick="window.location.href='index.html'">Início</button>
+  </header>
+
+  <!-- Conteúdo principal -->
+  <main class="container">
+    <h1 id="form-title">Cadastro de Pet</h1>
+
+    <form id="pet-form" class="form-card">
+      <div class="form-group">
+        <label for="nome">Nome do pet*</label>
+        <input type="text" id="nome" name="nome" placeholder="Ex.: Nina" required />
+      </div>
+
+      <div class="form-group">
+        <label for="idade">Idade*</label>
+        <input type="number" id="idade" name="idade" placeholder="Ex: 2" required />
+      </div>
+
+      <div class="form-group full-width">
+        <label for="especie">Espécie*</label>
+        <select id="especie" name="especie" required>
+          <option value="">Selecione</option>
+          <option value="cachorro">Cachorro</option>
+          <option value="gato">Gato</option>
+          <option value="outros">Outros</option>
+        </select>
+      </div>
+
+      <div class="form-group full-width">
+        <label for="descricao">Descrição</label>
+        <textarea id="descricao" name="descricao" placeholder="Conte sobre o pet..."></textarea>
+      </div>
+
+      <div class="form-group full-width upload-group">
+        <label for="foto-pet" class="btn-upload">Escolher arquivo</label>
+        <input type="file" id="foto-pet" name="imagem" accept=".jpg,.png" />
+        <div class="upload-info">JPG/PNG, até 5MB</div>
+      </div>
+
+      <div class="form-actions full-width">
+        <button type="button" class="btn-secondary" onclick="window.location.href='adocao.html'">Cancelar</button>
+        <button type="submit" class="btn-primary" id="submit-btn">Cadastrar</button>
+      </div>
+    </form>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="footer">
+    <p>© 2024 AdotPet. Todos os direitos reservados.</p>
+    <div class="social-icons">
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-whatsapp"></i></a>
+    </div>
+  </footer>
+
+  <!-- Script -->
+  <script>
+    const form = document.getElementById("pet-form");
+    const urlParams = new URLSearchParams(window.location.search);
+    const petId = urlParams.get("id");
+
+    async function carregarPet() {
+      if (petId) {
+        document.getElementById("form-title").innerText = "Editar Pet";
+        document.getElementById("submit-btn").innerText = "Salvar Alterações";
+
+        try {
+          const res = await fetch(`http://localhost:3000/pets/${petId}`, { credentials: "include" });
+          const data = await res.json();
+          const pet = data.data;
+
+          if (pet) {
+            document.getElementById("nome").value = pet.nome;
+            document.getElementById("idade").value = pet.idade;
+            document.getElementById("especie").value = pet.especie;
+            document.getElementById("descricao").value = pet.descricao || "";
+          }
+        } catch (err) {
+          console.error("Erro ao carregar pet:", err);
+        }
+      }
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const donoId = Number(localStorage.getItem("usuarioId"));
+
+      if (petId) {
+        const body = {
+          nome: document.getElementById("nome").value,
+          idade: Number(document.getElementById("idade").value),
+          especie: document.getElementById("especie").value,
+          descricao: document.getElementById("descricao").value,
+          donoId
+        };
+
+        try {
+          const res = await fetch(`http://localhost:3000/pets/${petId}`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            credentials: "include",
+            body: JSON.stringify(body)
+          });
+
+          const data = await res.json();
+
+          if (res.ok) {
+            alert("Pet atualizado com sucesso!");
+            window.location.href = "meus-pets.html";
+          } else {
+            alert(data.error || "Erro ao atualizar pet.");
+          }
+        } catch (err) {
+          console.error(err);
+          alert("Erro ao conectar com o servidor.");
+        }
+      } else {
+        const formData = new FormData(form);
+        formData.append("donoId", donoId);
+
+        try {
+          const res = await fetch("http://localhost:3000/pets", {
+            method: "POST",
+            body: formData,
+            credentials: "include"
+          });
+
+          const data = await res.json();
+
+          if (res.status === 201) {
+            alert("Pet cadastrado com sucesso!");
+            window.location.href = "meus-pets.html";
+          } else {
+            alert(data.error || "Erro ao cadastrar pet.");
+          }
+        } catch (err) {
+          console.error(err);
+          alert("Erro ao conectar com o servidor.");
+        }
+      }
+    });
+
+    carregarPet();
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+

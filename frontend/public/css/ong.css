@@ -1,0 +1,179 @@
+@import url('https://fonts.googleapis.com/css2?family=Segoe+UI&display=swap');
+
+:root {
+  --primary-blue: #004d6d;
+  --secondary-blue: #004d6d;
+  --light-background: #F4F7F9;
+  --card-background: #FFFFFF;
+  --text-color: #333333;
+  --light-text: #666666;
+  --highlight-orange: #ff6a00;
+  --error-color: #dc3545;
+}
+
+/* Reset e Fonte */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+  background-color: var(--light-background);
+  color: var(--text-color);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex-grow: 1;
+}
+
+/* Cabeçalho */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  background-color: var(--primary-blue);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.logo img {
+  height: 100px;
+  max-height: 100px;
+  object-fit: contain;
+}
+
+.header-actions {
+  display: flex;
+  gap: 15px;
+}
+
+.btn-adotar-destaque {
+  background-color: var(--highlight-orange);
+  color: white;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.btn-adotar-destaque:hover {
+  background-color: var(--secondary-blue);
+}
+
+/* Grid de Pets */
+.pet-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.pet-card {
+  background-color: var(--card-background);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.pet-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+}
+
+.pet-img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.pet-name {
+  font-size: 20px;
+  color: var(--primary-blue);
+  margin-bottom: 5px;
+}
+
+.details {
+  margin-bottom: 5px;
+  color: var(--light-text);
+  font-size: 14px;
+}
+
+.breed {
+  font-size: 13px;
+  color: #999;
+}
+
+/* Botões Editar/Excluir */
+.card-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+}
+
+.btn-edit, .btn-delete {
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  border: none;
+  transition: background-color 0.3s;
+}
+
+.btn-edit {
+  background-color: #2a6f87;
+  color: white;
+}
+
+.btn-edit:hover {
+  background-color: #1f5566;
+}
+
+.btn-delete {
+  background-color: var(--error-color);
+  color: white;
+}
+
+.btn-delete:hover {
+  background-color: #b52a36;
+}
+
+/* Rodapé */
+footer {
+  background-color: var(--secondary-blue);
+  color: white;
+  padding: 20px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  margin-top: auto;
+}
+
+.social-icons a {
+  color: white;
+  font-size: 20px;
+  margin-left: 15px;
+  transition: color 0.3s;
+}
+
+.social-icons a:hover {
+  color: var(--highlight-orange);
+}

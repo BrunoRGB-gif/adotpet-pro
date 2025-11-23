@@ -1,0 +1,194 @@
+/* Variáveis de Cores */
+:root {
+    --primary-blue: #004d6d; /* Azul principal */
+    --secondary-blue: #004d6d; /* Azul mais escuro */
+    --light-background: #F4F7F9; /* Fundo geral */
+    --card-background: #FFFFFF; /* Fundo dos cards */
+    --text-color: #333333;
+    --light-text: #666666;
+    --highlight-orange: #ff6a00; /* Laranja para destaque */
+}
+
+/* Reset e Fonte */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background-color: var(--light-background);
+    color: var(--text-color);
+}
+
+/* Cabeçalho */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background-color: var(--primary-blue);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.logo img {
+    height: 100px;
+    max-height: 100px;
+    object-fit: contain;
+}
+
+.logo-img {
+    height: 40px;
+    width: auto;
+}
+
+/* Botão de destaque no cabeçalho */
+.btn-adotar-destaque {
+    background-color: var(--highlight-orange);
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    font-weight: bold;
+}
+
+.btn-adotar-destaque:hover {
+    background-color: var(--secondary-blue);
+}
+
+/* Filtros */
+.filter-options {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 30px auto;
+    flex-wrap: wrap;
+}
+
+.filter-item {
+    padding: 10px 20px;
+    border: 1px solid #ccc;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 15px;
+    color: var(--light-text);
+    transition: all 0.3s;
+}
+
+.filter-item:hover,
+.filter-item.active {
+    background-color: var(--primary-blue);
+    color: white;
+    border-color: var(--primary-blue);
+}
+
+/* Grid de Pets */
+.pet-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.pet-card {
+    background-color: var(--card-background);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.pet-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+}
+
+/* Imagem do Pet */
+.pet-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+/* Informações do Pet */
+.pet-name {
+    font-size: 20px;
+    color: var(--primary-blue);
+    margin-bottom: 5px;
+}
+
+.details {
+    margin-bottom: 5px;
+    color: var(--light-text);
+    font-size: 14px;
+}
+
+.age, .origin {
+    font-size: 14px;
+    margin-right: 10px;
+}
+
+.origin-type {
+    font-weight: bold;
+    color: var(--secondary-blue);
+}
+
+.breed {
+    font-size: 13px;
+    color: #999;
+}
+
+/* Botão Adotar */
+.btn-adopt {
+    background-color: #2a6f87;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-top: 15px;
+    width: 100%;
+    font-weight: bold;
+}
+
+.btn-adopt:hover {
+    background-color: #1f5566;
+}
+
+/* Rodapé */
+footer {
+    background-color: var(--secondary-blue);
+    color: white;
+    padding: 20px 40px;
+    margin-top: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+}
+
+.social-icons a {
+    color: white;
+    font-size: 20px;
+    margin-left: 15px;
+    transition: color 0.3s;
+}
+
+.social-icons a:hover {
+    color: var(--highlight-orange);
+}
+
+
